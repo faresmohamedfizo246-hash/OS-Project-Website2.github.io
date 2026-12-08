@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شرح مشروع نظام الجامعة بلغة C</title>
+<meta name="claude:search" content="صفحة تفاعلية بالعربي تشرح سطر سطر كود مشروع نظام الجامعة بلغة C لمادة أنظمة التشغيل. الطالب يختار قسم من الكود ويضغط على أي سطر فيظهر شرحه المبسط. مشابهة لموقع تعليم برمجة للمبتدئين.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1f2328;--mut:#6b7280;--ac:#0f766e;--acbg:#d9f0ec;--code:#f1efe8;--bd:#e2dfd5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181b;--card:#1e2327;--tx:#e8e6e1;--mut:#9aa1a9;--ac:#5eead4;--acbg:#16403c;--code:#14181b;--bd:#30363d}}
+:root[data-theme="dark"]{--bg:#15181b;--card:#1e2327;--tx:#e8e6e1;--mut:#9aa1a9;--ac:#5eead4;--acbg:#16403c;--code:#14181b;--bd:#30363d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.8}
+header{padding:22px 16px 8px;max-width:860px;margin:auto}
+h1{margin:0 0 6px;font-size:1.5rem}
+header p{margin:0;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:8px;max-width:860px;margin:12px auto;padding:0 16px}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+main{max-width:860px;margin:auto;padding:0 16px 40px}
+.intro{background:var(--acbg);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+.bar{display:flex;gap:8px;margin-bottom:10px;align-items:center;color:var(--mut);font-size:.9rem}
+.bar button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:4px 12px;font:inherit;cursor:pointer}
+.row{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin-bottom:8px;overflow:hidden;cursor:pointer}
+.row:hover{border-color:var(--ac)}
+pre{margin:0;padding:10px 14px;background:var(--code);direction:ltr;text-align:left;overflow-x:auto;font:.88rem/1.6 Consolas,Menlo,monospace}
+.ex{display:none;padding:10px 14px;border-top:2px solid var(--ac)}
+.row.open .ex{display:block}
+.hint{font-size:.8rem;color:var(--mut)}
+.pn{display:flex;justify-content:space-between;margin-top:18px}
+.pn button{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:8px 18px;font:inherit;cursor:pointer}
+.pn button[disabled]{opacity:.35;cursor:default}
+html{scroll-behavior:smooth}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--bd);background:var(--card)}
+.top a{margin-inline-start:14px;color:var(--ac);text-decoration:none;font-size:.92rem}
+.hero{background:var(--ac);color:var(--bg);text-align:center;padding:44px 18px}
+.hero h1{font-size:1.7rem;max-width:700px;margin:0 auto 10px}
+.hero p{max-width:640px;margin:0 auto 18px;opacity:.92}
+.btn{display:inline-block;background:var(--bg);color:var(--ac);padding:9px 22px;border-radius:999px;text-decoration:none;font-weight:bold}
+.wrap{max-width:860px;margin:auto;padding:18px 16px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.tree{margin-top:12px;border-radius:10px}
+.tw{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:6px 10px;text-align:center}
+th{background:var(--acbg)}
+td:first-child{text-align:start}
+.steps li{margin-bottom:8px}
+code{background:var(--code);padding:1px 6px;border-radius:5px;direction:ltr;unicode-bidi:embed}
+footer{text-align:center;color:var(--mut);padding:20px 16px 30px;border-top:1px solid var(--bd)}
+</style>
+</head>
+<body>
+<div class="top"><b>🎓 مشروع نظام الجامعة</b><span><a href="#roles">الأدوار</a><a href="#run">التشغيل</a><a href="#code">شرح الكود</a></span></div>
+<section class="hero"><h1>افهم مشروع نظام الجامعة بلغة C من الصفر</h1><p>مشروع أنظمة تشغيل: منيو في التيرمينال فيه عميد ودكاترة وطلاب، وكل واحد له صلاحيات مختلفة. هنا هتفهم الكود سطر سطر بكلام بسيط.</p><a class="btn" href="#code">ابدأ شرح الكود</a></section>
+<section class="wrap" id="roles"><h2>مين يقدر يعمل إيه؟</h2><div class="cards"><div class="card"><b>👑 العميد</b><br>هو root، يقدر يعمل أي حاجة في كل الفولدرات.</div><div class="card"><b>👨‍🏫 الدكتور</b><br>يقرأ ويكتب في فولدر المواد (professors).</div><div class="card"><b>🎒 الطالب</b><br>يشتغل في فولدره الشخصي بس، ويقرأ مواد الدكاترة.</div></div><pre class="tree">/university
+ ├── dean/           (العميد بس)
+ ├── professors/     (الدكاترة يكتبوا، الطلاب يقروا)
+ └── students/
+      └── student1/  (فولدر الطالب الشخصي)</pre><div class="tw"><table><tr><th>المهمة</th><th>عميد</th><th>دكتور</th><th>طالب</th></tr><tr><td>عرض الملفات</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>تغيير الصلاحيات</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td>إنشاء وحذف الفولدرات</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td>إنشاء وحذف الملفات</td><td>✓</td><td>✓</td><td>✓ (في فولدره)</td></tr><tr><td>الروابط الرمزية</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td>نسخ ونقل</td><td>✓</td><td>✓</td><td>✓ (في فولدره)</td></tr><tr><td>الكتابة بـ > و >></td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>aliases وcat وfind</td><td>✓</td><td>✓</td><td>✓</td></tr></table></div></section>
+<section class="wrap" id="run"><h2>إزاي تشغّل المشروع؟</h2><ol class="steps"><li>احفظ الكود في ملف اسمه <code>university.c</code> على لينكس (Ubuntu أو WSL).</li><li>اكتب في التيرمينال: <code>gcc university.c -o university</code></li><li>شغّله بصلاحيات root: <code>sudo ./university</code></li><li>اختار دورك (1 عميد، 2 دكتور، 3 طالب)، وجرّب المهام من 1 لـ 10. والرقم 0 للخروج.</li></ol></section>
+<h2 class="wrap" id="code" style="margin-bottom:0">شرح الكود سطر سطر</h2>
+<p class="wrap hint" style="margin-top:0">اختار قسم، واضغط على أي سطر كود عشان يظهرلك معناه.</p>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>مشروع أنظمة التشغيل: نظام الجامعة (عميد ودكاترة وطلاب) بلغة C</footer>
+<script>
+const r=String.raw;
+const S=[
+{t:"1. الفكرة",d:"البرنامج ده منيو في التيرمينال. تختار دورك (عميد، دكتور، طالب) وبعدين تنفذ مهام على الملفات. وكل مهمة بتشغل أمر لينكس جوه كود C باستخدام system.",l:[
+[r`#include <stdio.h>`,"بنجيب مكتبة الطباعة والقراءة: printf بتطبع على الشاشة وscanf بتقرأ اللي المستخدم يكتبه."],
+[r`#include <stdlib.h>`,"فيها دالة system، وهي اللي بتخلينا نشغل أي أمر لينكس زي ls وmkdir من جوه برنامج C."],
+[r`#include <string.h>`,"فيها دوال التعامل مع الكلام (النصوص) زي strcpy اللي بتنسخ نص، وstrstr اللي بتدور على كلمة جوه نص."],
+[r`#include <unistd.h>`,"فيها دالة geteuid اللي بتقولنا مين المستخدم اللي شغّل البرنامج، هل هو root ولا لأ."]]},
+{t:"2. المتغيرات",d:"دي متغيرات خارج أي دالة، فكل الدوال تقدر تشوفها وتستخدمها.",l:[
+[r`int role;`,"رقم الدور: 1 يعني عميد، 2 دكتور، 3 طالب."],
+[r`char base[100];`,"الفولدر اللي المستخدم يقدر يشتغل فيه. بنخزنه كنص، ويتغير حسب الدور."],
+[r`char username[20];`,"اسم المستخدم في لينكس: dean أو prof1 أو student1."]]},
+{t:"3. دالة run",d:"أهم دالة في المشروع. كل المهام بتبعت الأمر ليها وهي تشغله بصلاحيات الشخص الحالي.",l:[
+[r`void run(char *cmd)`,"الدالة بتستقبل الأمر على شكل نص جوه cmd."],
+[r`if (role == 1) { system(cmd); }`,"لو الشخص عميد، شغل الأمر زي ما هو، لأن البرنامج أصلاً شغال بصلاحيات root."],
+[r`sprintf(full, "sudo -u %s sh -c \"%s\"", username, cmd);`,"sprintf بتكتب نص جاهز جوه المتغير full. الـ %s الأولى بتتبدل باسم المستخدم والتانية بالأمر. النتيجة مثلاً: sudo -u prof1 sh -c \"ls\". يعني نفّذ الأمر كأنك prof1."],
+[r`system(full);`,"نشغل الأمر النهائي. ولو الدكتور حاول يعمل حاجة مش من صلاحياته، لينكس نفسه هو اللي يرفض."]]},
+{t:"4. دالة bad",d:"دالة حماية بسيطة: بتمنع الطالب إنه يطلع بره فولدره.",l:[
+[r`if (strstr(name, "..") != NULL || name[0] == '/')`,"لو الاسم فيه .. (يعني ارجع فولدر لفوق) أو بيبدأ بـ / (يعني مسار كامل)، يبقى مشبوه."],
+[r`printf("Not allowed path!\n");`,"نطبع رسالة إن المسار ممنوع."],
+[r`return 1;`,"نرجّع 1 يعني: ممنوع."],
+[r`return 0;`,"لو وصلنا هنا يبقى الاسم سليم، نرجّع 0."]]},
+{t:"5. دالة setup",d:"بتجهز الجامعة: الجروبات والمستخدمين والفولدرات والصلاحيات.",l:[
+[r`system("groupadd professors 2>/dev/null");`,"نعمل جروب اسمه professors. الجزء 2>/dev/null بيخفي رسالة الخطأ لو الجروب موجود من قبل."],
+[r`system("useradd -m -g professors prof1 2>/dev/null");`,"نعمل المستخدم prof1 ونحطه في جروب الدكاترة. الـ -m بيعمله فولدر خاص بيه."],
+[r`system("mkdir -p /university/dean /university/professors /university/students/student1");`,"نعمل كل الفولدرات مرة واحدة. الـ -p بينشئ الفولدر الأب لو مش موجود."],
+[r`system("chmod 700 /university/dean");`,"الأرقام 700 معناها: المالك بس (root) يعمل كل حاجة، وأي حد تاني ممنوع. يعني فولدر العميد سري."],
+[r`system("chmod 775 /university/professors");`,"الرقم الأول والتاني (7 و7) للمالك والجروب: قراءة وكتابة وتنفيذ. الأخير 5 للباقي (الطلاب): قراءة بس."],
+[r`system("chown student1:students /university/students/student1");`,"نخلي student1 هو صاحب فولدره، فيقدر يكتب فيه."]]},
+{t:"6. المهام 1 و2 و3",d:"عرض الملفات، وتغيير الصلاحيات (للعميد بس)، وإنشاء وحذف الملفات والفولدرات.",l:[
+[r`sprintf(cmd, "ls -l %s", base);`,"مهمة 1: نبني أمر ls -l على فولدر المستخدم. العميد بيشوف كل حاجة بأمر ls -lR."],
+[r`if (role != 1) { printf("Permission denied..."); return; }`,"مهمة 2: لو مش عميد، نرفض ونطلع من الدالة بـ return."],
+[r`sprintf(cmd, "chmod %s %s", mode, path);`,"نبني أمر chmod بالرقم والمسار اللي العميد كتبهم، مثلاً chmod 755 ملف."],
+[r`scanf("%d", &c);`,"مهمة 3: نقرأ رقم اختيار المستخدم. علامة & مهمة، لأنها بتقول للدالة تخزن الرقم جوه المتغير c."],
+[r`if (role == 3) { printf("Permission denied..."); return; }`,"الطالب ممنوع يعمل أو يحذف فولدرات، فنرفض."],
+[r`sprintf(cmd, "mkdir /university/professors/%s", name);`,"العميد والدكتور يعملوا فولدر جديد تحت professors بأمر mkdir."],
+[r`sprintf(cmd, "touch %s/%s", base, name);`,"أمر touch بيعمل ملف فاضي، وده المسموح للطالب في فولدره."]]},
+{t:"7. المهام 4 و5 و6",d:"الرابط الرمزي، والنسخ، والنقل.",l:[
+[r`sprintf(cmd, "ln -s %s /university/%s", target, link);`,"مهمة 4 (عميد بس): ln -s بيعمل رابط رمزي، يعني اختصار بيشاور على ملف تاني."],
+[r`if (bad(src) || bad(dst)) return;`,"مهمة 5: نتأكد إن الأسماء سليمة بدالة bad، وإلا نخرج."],
+[r`sprintf(cmd, "cp -r %s/%s %s/%s", base, src, base, dst);`,"أمر cp بينسخ، والـ -r تخليه ينسخ الفولدرات بمحتواها. وبنحط base قبل كل اسم عشان النسخ يفضل جوه فولدر المستخدم."],
+[r`sprintf(cmd, "mv %s/%s %s/%s", base, src, base, dst);`,"مهمة 6: نفس الفكرة، بس mv بينقل الملف أو يغيّر اسمه."]]},
+{t:"8. المهام 7 و8",d:"الكتابة في الملفات بالـ redirection، والـ aliases.",l:[
+[r`scanf(" %[^\n]", text);`,"بنقرأ جملة كاملة بمسافاتها. scanf العادي بيقرأ كلمة واحدة بس."],
+[r`sprintf(cmd, "echo '%s' > %s/%s", text, base, name);`,"مهمة 7: العلامة > بتكتب النص في الملف وبتمسح القديم."],
+[r`sprintf(cmd, "echo '%s' >> %s/%s", text, base, name);`,"العلامة >> بتضيف النص في آخر الملف من غير ما تمسح القديم."],
+[r`sprintf(file, "/tmp/aliases_%s.sh", username);`,"مهمة 8: الـ alias بيضيع لما system تخلص، فبنحفظه في ملف لكل مستخدم."],
+[r`sprintf(cmd, "echo \"alias %s='%s'\" >> %s", name, command, file);`,"نكتب في الملف سطر زي alias ll='ls -l'، أي اختصار اسمه ll للأمر ls -l."],
+[r`sprintf(cmd, "bash -c \"shopt -s expand_aliases; source %s; %s\"", file, name);`,"عشان نستخدم الـ alias: نفعّل الـ aliases بأمر shopt، ونحمّل الملف بأمر source، وبعدين نشغّل الاسم."]]},
+{t:"9. المهام 9 و10",d:"عرض محتوى الملف، والبحث.",l:[
+[r`sprintf(cmd, "cat %s/%s", base, name);`,"مهمة 9: cat بيعرض الملف كله."],
+[r`sprintf(cmd, "head -n 5 %s/%s", base, name);`,"head -n 5 بيعرض أول 5 أسطر بس."],
+[r`sprintf(cmd, "tail -n 5 %s/%s", base, name);`,"tail -n 5 بيعرض آخر 5 أسطر."],
+[r`sprintf(cmd, "find %s -name '%s'", base, word);`,"مهمة 10: find بيدور على ملف أو فولدر باسمه."],
+[r`sprintf(cmd, "grep -rn '%s' %s", word, base);`,"grep بيدور على كلمة جوه محتوى الملفات. الـ -r تدخل في كل الفولدرات، والـ -n تعرض رقم السطر."]]},
+{t:"10. الدالة الرئيسية main",d:"هنا البرنامج بيبدأ. وهي اللي بتخلي المنيو يتكرر.",l:[
+[r`if (geteuid() != 0) { printf("Please run with sudo"); return 1; }`,"لو المستخدم مش root، نقوله شغّل بـ sudo ونقفل البرنامج، لأن إنشاء المستخدمين محتاج صلاحيات."],
+[r`setup();`,"نستدعي دالة التجهيز بتاعة الفولدرات والمستخدمين."],
+[r`scanf("%d", &role);`,"نقرأ دور المستخدم. وبعدها كل دور ليه username وbase بتاعه."],
+[r`do {`,"بداية الحلقة. الحلقة do-while بتنفذ اللي جواها مرة على الأقل."],
+[r`scanf("%d", &choice);`,"نطبع المنيو ونقرأ اختيار المستخدم."],
+[r`switch (choice) { case 1: listFiles(); break; ... }`,"الـ switch بيوزع على الدالة المناسبة. كل case بتنتهي بـ break عشان ميكملش على اللي بعدها."],
+[r`default: printf("Wrong choice, try again.\n");`,"لو الرقم مش موجود نقول اختيار غلط."],
+[r`} while (choice != 0);`,"المنيو يرجع تاني وتاني طول ما الاختيار مش 0. ولما المستخدم يكتب 0 البرنامج يخلص."]]}
+];
+let cur=0;
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function go(i){
+  cur=i;
+  [...nav.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+  const s=S[i];
+  main.innerHTML='<div class="intro">'+s.d+'</div><div class="bar"><span class="hint">اضغط على أي سطر لتشوف شرحه</span><button id="all">فتح الكل</button></div>'+
+  s.l.map(x=>'<div class="row"><pre>'+esc(x[0])+'</pre><div class="ex">'+x[1]+'</div></div>').join('')+
+  '<div class="pn"><button id="pv"'+(i==0?' disabled':'')+'>السابق</button><button id="nx"'+(i==S.length-1?' disabled':'')+'>التالي</button></div>';
+  main.querySelectorAll('.row').forEach(e=>e.onclick=()=>e.classList.toggle('open'));
+  let open=false;
+  document.getElementById('all').onclick=function(){open=!open;main.querySelectorAll('.row').forEach(e=>e.classList.toggle('open',open));this.textContent=open?'قفل الكل':'فتح الكل'};
+  document.getElementById('pv').onclick=()=>go(cur-1);
+  document.getElementById('nx').onclick=()=>go(cur+1);
+  window.scrollTo(0,0);
+}
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.t;b.onclick=()=>go(i);nav.appendChild(b)});
+go(0);
+</script>
+</body>
+</html>
